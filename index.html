@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -244,12 +243,36 @@ textarea {
   font-size:13px;
   font-weight:800;
   cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
 }
 
 .metode button.active {
   background:var(--gold);
   color:#17120a;
   border-color:var(--gold);
+}
+
+.dana-logo {
+  display:inline-grid;
+  place-items:center;
+  width:26px;
+  height:26px;
+  border-radius:6px;
+  background:#118EEA;
+  color:#fff;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.2px;
+  line-height:1;
+  flex-shrink:0;
+}
+
+.metode button.active .dana-logo {
+  background:#17120a;
+  color:var(--gold);
 }
 
 .info {
@@ -551,7 +574,7 @@ footer {
     <button id="btnDana"
       class="active"
       onclick="pilihMetode('DANA',this)">
-      💙 DANA
+      <span class="dana-logo">DANA</span> DANA
     </button>
 
     <button id="btnQRIS"
@@ -825,17 +848,12 @@ function sawer() {
     "Semangat terus Tama-ID!";
 
   const teks = [
-    "Halo Tama-ID!",
+    "haii tamaa aku tadi barusan sawer kamu loh 😉",
     "",
-    "Saya ingin mengonfirmasi dukungan saweran.",
+    "Aku " + nama + ", aku sawer " + rupiah(nominalTerpilih) + " via " + metodeTerpilih,
+    "Pesan aku: " + pesan,
     "",
-    "Nama: " + nama,
-    "Nominal: " + rupiah(nominalTerpilih),
-    "Metode pembayaran: " + metodeTerpilih,
-    "Pesan: " + pesan,
-    "",
-    "Saya akan menyertakan bukti pembayaran untuk diperiksa.",
-    "Terima kasih!"
+    "Udah aku transfer ya, cek ya tamaa 😉"
   ].join("\n");
 
   const whatsappURL =
@@ -931,4 +949,3 @@ tampilkanDonasi([]);
 </script>
 </body>
 </html>
-```
