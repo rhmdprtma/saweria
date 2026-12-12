@@ -1,187 +1,934 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAWER TAMA-ID 💸</title>
+<meta name="theme-color" content="#0c1017">
+<title>SAWER TAMA-ID</title>
+
 <style>
-:root{--bg:#0c1017;--panel:#141b26;--panel2:#192231;--accent:#FFC107;--accent2:#FF5A5A;--text:#edf4f3;--muted:#8997a8;--border:#293444}
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background:var(--bg);color:var(--text);padding:20px 15px 40px}
-.by-tama{position:fixed;top:12px;left:12px;z-index:99;background:var(--accent);color:#000;padding:6px 12px;border-radius:20px;font-weight:800;font-size:11px;box-shadow:0 0 15px var(--accent)}
-.container{max-width:550px;margin:auto}
-.header{text-align:center;margin:50px 0 20px}
-.avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:3px solid #fff;box-shadow:0 0 25px #FFC107;background:#222}
-.header h1{font-size:28px;letter-spacing:-1px}
-.header h1 span{color:var(--accent)}
-.header p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
-.panel{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:17px;margin-bottom:15px}
-.label{font-size:13px;font-weight:700;margin-bottom:12px}
-.label span{color:var(--accent)}
-.nominal{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
-.nominal button{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:13px;border-radius:10px;font-weight:700;cursor:pointer;position:relative}
-.nominal button small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:3px}
-.nominal button.active{background:var(--accent);color:#000;border-color:var(--accent)}
-.nominal button.active small{color:#333}
-input{width:100%;background:#0c121b;border:1px solid var(--border);border-radius:11px;padding:14px;color:#fff;outline:none;font-size:14px;margin-bottom:12px}
-input:focus{border-color:var(--accent)}
-textarea{width:100%;background:#0c121b;border:1px solid var(--border);border-radius:11px;padding:14px;color:#fff;outline:none;font-size:14px;resize:none;height:80px}
-textarea:focus{border-color:var(--accent)}
-.metode{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
-.metode button{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:13px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
-.metode button.active{background:var(--accent);color:#000}
-.btn-sawer{width:100%;padding:16px;border:none;border-radius:11px;background:linear-gradient(90deg,#FFC107,#FF5A5A);color:#000;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px;box-shadow:0 5px 20px rgba(255,193,7,.4)}
-.btn-sawer:active{transform:scale(.98)}
-.qris-box{display:none;text-align:center;background:#fff;color:#000;padding:15px;border-radius:12px;margin-top:12px}
-.qris-box img{width:200px;height:200px;object-fit:cover;border-radius:10px}
-.dana-box{display:none;background:#0c121b;border:1px dashed var(--accent);padding:15px;border-radius:12px;margin-top:12px;text-align:center}
-.sawer-item{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid var(--border)}
-.sawer-item:last-child{border:none}
-.sawer-ava{width:40px;height:40px;background:var(--panel2);border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0}
-.sawer-item b{font-size:13px}
-.sawer-item p{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}
-.sawer-nom{color:var(--accent);font-weight:800;font-size:13px;white-space:nowrap}
-.top-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
-.rank{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
-.rank1{background:#FFC107;color:#000}
-.rank2{background:#C0C0C0;color:#000}
-.rank3{background:#CD7F32;color:#000}
-.rankLain{background:var(--panel2);color:var(--muted)}
-footer{text-align:center;color:#637184;font-size:11px;margin-top:30px;line-height:2}
+:root {
+  --bg:#0c1017;
+  --panel:#141b26;
+  --panel2:#192231;
+  --gold:#ffc857;
+  --gold2:#e6a927;
+  --text:#edf4f3;
+  --muted:#8997a8;
+  --border:#293444;
+  --green:#64e6b2;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding:20px 14px 40px;
+}
+
+.container {
+  max-width:550px;
+  margin:auto;
+}
+
+.by-tama {
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:99;
+  background:var(--gold);
+  color:#17120a;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.5px;
+  box-shadow:0 3px 18px #ffc85733;
+}
+
+.header {
+  text-align:center;
+  margin:55px 0 25px;
+}
+
+.avatar {
+  width:88px;
+  height:88px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  padding:3px;
+  margin-bottom:15px;
+  box-shadow:0 0 25px #ffc85730;
+}
+
+.header h1 {
+  font-size:29px;
+  letter-spacing:-1px;
+}
+
+.header h1 span {
+  color:var(--gold);
+}
+
+.header p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin-top:9px;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:17px;
+  margin-bottom:15px;
+}
+
+.section-title {
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.section-title span {
+  color:var(--gold);
+}
+
+.top-item {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.top-item:last-child {
+  border-bottom:none;
+}
+
+.rank {
+  width:30px;
+  height:30px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:12px;
+  background:var(--panel2);
+  color:var(--muted);
+}
+
+.rank.one {
+  background:var(--gold);
+  color:#17120a;
+}
+
+.rank.two {
+  background:#c5cbd4;
+  color:#17120a;
+}
+
+.rank.three {
+  background:#bc8250;
+  color:#17120a;
+}
+
+.empty-state {
+  background:var(--panel2);
+  padding:17px;
+  border-radius:11px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.empty-icon {
+  font-size:24px;
+  margin-bottom:7px;
+}
+
+.nominal {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:12px;
+}
+
+.nominal button {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:13px 5px;
+  border-radius:11px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.nominal button small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+  font-weight:400;
+}
+
+.nominal button.active {
+  background:var(--gold);
+  color:#17120a;
+  border-color:var(--gold);
+}
+
+.nominal button.active small {
+  color:#55451d;
+}
+
+input, textarea {
+  width:100%;
+  background:#0c121b;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  color:white;
+  outline:none;
+  font-size:14px;
+  margin-bottom:14px;
+}
+
+input:focus, textarea:focus {
+  border-color:var(--gold);
+}
+
+input::placeholder, textarea::placeholder {
+  color:#647286;
+}
+
+textarea {
+  height:90px;
+  resize:vertical;
+  line-height:1.6;
+}
+
+.input-label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:9px;
+}
+
+.metode {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:13px;
+}
+
+.metode button {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:14px 8px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.metode button.active {
+  background:var(--gold);
+  color:#17120a;
+  border-color:var(--gold);
+}
+
+.info {
+  background:#1b2532;
+  padding:12px;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-bottom:13px;
+}
+
+.payment-box {
+  display:none;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
+  margin-top:12px;
+  background:#0c121b;
+}
+
+.payment-box.show {
+  display:block;
+}
+
+.payment-title {
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.dana-number {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+  margin:10px 0;
+}
+
+.account-name {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.qris-image {
+  width:210px;
+  max-width:100%;
+  aspect-ratio:1;
+  object-fit:contain;
+  background:white;
+  padding:7px;
+  border-radius:10px;
+}
+
+.copy-btn {
+  background:var(--panel2);
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:9px;
+  padding:12px 16px;
+  font-size:12px;
+  font-weight:800;
+  margin-top:13px;
+  cursor:pointer;
+}
+
+.main-btn {
+  width:100%;
+  padding:16px;
+  border:0;
+  border-radius:11px;
+  margin-top:14px;
+  background:linear-gradient(100deg,var(--gold),var(--gold2));
+  color:#17120a;
+  font-size:14px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 5px 20px #ffc85722;
+}
+
+.main-btn:active {
+  transform:scale(.98);
+}
+
+.main-btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.note {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  text-align:center;
+  margin-top:12px;
+}
+
+.sawer-item {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.sawer-item:last-child {
+  border:none;
+}
+
+.sawer-icon {
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  background:var(--panel2);
+  border-radius:12px;
+  font-size:17px;
+}
+
+.sawer-item b {
+  font-size:13px;
+}
+
+.sawer-item p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.sawer-nom {
+  margin-left:auto;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+footer {
+  text-align:center;
+  margin-top:28px;
+  color:#647286;
+  font-size:11px;
+  line-height:2;
+}
+
+.toast {
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translate(-50%,20px);
+  background:#202d3b;
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:11px;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:100;
+  width:max-content;
+  max-width:90%;
+  text-align:center;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:380px) {
+  .nominal {
+    gap:6px;
+  }
+
+  .nominal button {
+    font-size:11px;
+  }
+
+  .panel {
+    padding:14px;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<div class="by-tama">by Tama-ID</div>
+<div class="by-tama">BY TAMA-ID</div>
 
 <div class="container">
 
-<div class="header">
+<header class="header">
   <img class="avatar" src="icon.jpg" alt="Tama-ID">
-  <h1>SAWER <span>TAMA-ID 💸</span></h1>
-  <p>Dukung Tama-ID biar makin semangat bikin konten!<br>Saweran kamu bakal dibaca Tama!</p>
-</div>
+  <h1>SAWER <span>TAMA-ID</span></h1>
+  <p>
+    Dukung Tama-ID untuk terus berkarya.
+    <br>
+    Setiap dukungan sangat berarti! 💛
+  </p>
+</header>
 
-<div class="panel">
-  <div class="label">🏆 TOP SAWER MINGGU INI</div>
-  <div class="top-item"><div class="rank rank1">1</div><span style="flex:1"><b>Abang Sultan</b><br><small style="color:var(--muted);font-size:11px">King Sawer 👑</small></span><b style="color:var(--accent)">Rp 250.000</b></div>
-  <div class="top-item"><div class="rank rank2">2</div><span style="flex:1"><b>Rizky Gaming</b><br><small style="color:var(--muted);font-size:11px">Sultan Muda</small></span><b style="color:var(--accent)">Rp 150.000</b></div>
-  <div class="top-item"><div class="rank rank3">3</div><span style="flex:1"><b>Teman Tama</b><br><small style="color:var(--muted);font-size:11px">Sahabat Setia</small></span><b style="color:var(--accent)">Rp 100.000</b></div>
-  <div class="top-item"><div class="rank rankLain">4</div><span style="flex:1"><b>Dewi</b></span><b style="color:var(--accent)">Rp 50.000</b></div>
-</div>
+<!-- TOP SUPPORTERS -->
+<section class="panel">
+  <div class="section-title">
+    🏆 TOP SAWER <span>SUPPORTERS</span>
+  </div>
 
-<div class="panel">
-  <div class="label">01 / MAU SAWER BERAPA? <span>💸</span></div>
+  <div class="empty-state" id="topEmpty">
+    <div class="empty-icon">👑</div>
+    Belum ada saweran terverifikasi.
+    <br>
+    Jadilah pendukung pertama Tama-ID!
+  </div>
+
+  <div id="topList"></div>
+</section>
+
+<!-- DONATION FORM -->
+<section class="panel">
+
+  <div class="section-title">
+    01 / PILIH NOMINAL <span>💸</span>
+  </div>
+
   <div class="nominal">
-    <button onclick="pilihNominal(5000,this)">Rp 5K<small>Es Teh 🧋</small></button>
-    <button onclick="pilihNominal(10000,this)">Rp 10K<small>Kopi ☕</small></button>
-    <button onclick="pilihNominal(20000,this)">Rp 20K<small>Seblak 🌶️</small></button>
-    <button onclick="pilihNominal(50000,this)">Rp 50K<small>Bakso 🍜</small></button>
-    <button onclick="pilihNominal(100000,this)">Rp 100K<small>Sultan 🔥</small></button>
-    <button onclick="pilihNominal(200000,this)">Rp 200K<small>King 👑</small></button>
+    <button onclick="pilihNominal(5000,this)">
+      Rp 5K
+      <small>Es Teh 🧋</small>
+    </button>
+
+    <button onclick="pilihNominal(10000,this)">
+      Rp 10K
+      <small>Kopi ☕</small>
+    </button>
+
+    <button onclick="pilihNominal(20000,this)">
+      Rp 20K
+      <small>Seblak 🌶️</small>
+    </button>
+
+    <button onclick="pilihNominal(50000,this)">
+      Rp 50K
+      <small>Bakso 🍜</small>
+    </button>
+
+    <button onclick="pilihNominal(100000,this)">
+      Rp 100K
+      <small>Sultan 🔥</small>
+    </button>
+
+    <button onclick="pilihNominal(200000,this)">
+      Rp 200K
+      <small>King 👑</small>
+    </button>
   </div>
-  <input id="nominalCustom" type="number" placeholder="Atau ketik nominal lain, contoh: 15000" oninput="customNominal(this.value)">
 
-  <div class="label">02 / NAMA KAMU</div>
-  <input id="nama" type="text" placeholder="Nama kamu / Anonim">
+  <label class="input-label" for="nominalCustom">
+    ATAU NOMINAL LAIN
+  </label>
 
-  <div class="label">03 / PESAN BUAT TAMA (Bakal dibaca Tama!)</div>
-  <textarea id="pesan" placeholder="Bang semangat terus ya, kontennya keren banget! 🔥"></textarea>
+  <input
+    id="nominalCustom"
+    type="number"
+    inputmode="numeric"
+    min="1000"
+    max="10000000"
+    placeholder="Minimal Rp1.000"
+    oninput="customNominal(this.value)"
+  >
 
-  <div class="label">04 / BAYAR PAKE APA?</div>
+  <label class="input-label" for="nama">
+    02 / NAMA KAMU
+  </label>
+
+  <input
+    id="nama"
+    type="text"
+    maxlength="40"
+    placeholder="Nama kamu / Anonim"
+  >
+
+  <label class="input-label" for="pesan">
+    03 / PESAN UNTUK TAMA
+  </label>
+
+  <textarea
+    id="pesan"
+    maxlength="300"
+    placeholder="Tulis pesan dukungan kamu..."
+  ></textarea>
+
+  <div class="section-title">
+    04 / METODE PEMBAYARAN
+  </div>
+
   <div class="metode">
-    <button id="btnDana" class="active" onclick="pilihMetode('DANA',this)">💙 DANA</button>
-    <button onclick="pilihMetode('QRIS',this)">📷 QRIS</button>
-  </div>
-  <p style="font-size:11px;color:var(--muted);line-height:1.6">✅ <b style="color:var(--accent)">QRIS</b> bisa dari <b>SEMUA BANK</b> (BCA, BRI, BNI, Mandiri, BSI) & <b>SEMUA E-WALLET</b> (DANA, OVO, GoPay, ShopeePay). Tinggal scan!</p>
+    <button id="btnDana"
+      class="active"
+      onclick="pilihMetode('DANA',this)">
+      💙 DANA
+    </button>
 
-  <div class="dana-box" id="danaBox">
-    <p style="font-size:12px;color:var(--muted)">TRANSFER KE DANA</p>
-    <p style="font-size:22px;font-weight:800;color:var(--accent);margin:8px 0" id="danaNomorTxt">085393659857</p>
-    <p style="font-size:12px">Atas Nama: <b>RAHMAD NIDA</b></p>
-    <p style="font-size:12px;margin-top:5px">Nominal: <b id="danaNominal">Rp 5.000</b></p>
-    <button onclick="salinDana()" style="background:var(--accent);border:none;padding:10px 18px;border-radius:8px;font-weight:800;cursor:pointer;margin-top:10px">SALIN NOMOR DANA</button>
-  </div>
-
-  <div class="qris-box" id="qrisBox">
-    <p style="font-weight:800;margin-bottom:10px">SCAN QRIS DI BAWAH INI</p>
-    <img src="qris.jpg" alt="QRIS Tama-ID">
-    <p style="font-size:12px;margin-top:10px">Atas Nama: <b>Tama Store</b><br>Nominal: <b id="qrisNominal">Rp 5.000</b></p>
-    <p style="font-size:11px;color:#666;margin-top:8px">Bisa dari BCA, BRI, Mandiri, BSI, DANA, OVO, GoPay, ShopeePay<br>Screenshot QR ini, lalu bayar dari aplikasi apapun</p>
+    <button id="btnQRIS"
+      onclick="pilihMetode('QRIS',this)">
+      📷 QRIS
+    </button>
   </div>
 
-  <button class="btn-sawer" onclick="sawer()">SAWER SEKARANG 💸🔥</button>
-  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Abis bayar, klik tombol di atas biar Tama langsung baca pesan kamu!</p>
+  <div class="info">
+    <strong style="color:var(--gold)">INFORMASI PEMBAYARAN</strong>
+    <br>
+    Transfer secara manual melalui DANA atau scan QRIS.
+    Pastikan nama penerima dan nominal sudah benar sebelum membayar.
+  </div>
+
+  <!-- DANA -->
+  <div class="payment-box show" id="danaBox">
+    <div class="payment-title">TRANSFER MELALUI DANA</div>
+
+    <div class="account-name">NOMOR TUJUAN</div>
+
+    <div class="dana-number" id="danaNomorTxt"></div>
+
+    <div class="account-name">
+      Atas Nama: <strong>RAHMAD NIDA</strong>
+      <br>
+      Nominal: <strong id="danaNominal">Rp5.000</strong>
+    </div>
+
+    <button class="copy-btn" onclick="salinDana()">
+      SALIN NOMOR DANA
+    </button>
+  </div>
+
+  <!-- QRIS -->
+  <div class="payment-box" id="qrisBox">
+    <div class="payment-title">SCAN QRIS UNTUK MEMBAYAR</div>
+
+    <img
+      src="qris.jpg"
+      class="qris-image"
+      alt="QRIS Tama-ID"
+    >
+
+    <div class="account-name" style="margin-top:12px">
+      Atas Nama: <strong>Tama Store</strong>
+      <br>
+      Nominal: <strong id="qrisNominal">Rp5.000</strong>
+      <br><br>
+      Periksa nominal dan nama penerima sebelum menyelesaikan pembayaran.
+    </div>
+  </div>
+
+  <button class="main-btn" id="sawerBtn" onclick="sawer()">
+    KONFIRMASI VIA WHATSAPP →
+  </button>
+
+  <p class="note">
+    Setelah melakukan transfer, kirim konfirmasi melalui WhatsApp.
+    Pembayaran akan diperiksa secara manual oleh Tama-ID.
+  </p>
+
+</section>
+
+<!-- RECENT DONATIONS -->
+<section class="panel">
+  <div class="section-title">
+    💬 SAWERAN <span>TERBARU</span>
+  </div>
+
+  <div class="empty-state" id="recentEmpty">
+    <div class="empty-icon">💬</div>
+    Belum ada riwayat saweran terverifikasi.
+    <br>
+    Riwayat akan ditambahkan setelah pembayaran diperiksa.
+  </div>
+
+  <div id="recentList"></div>
+</section>
+
+<footer>
+  SAWER TAMA-ID © 2026
+  <br>
+  Developed with dedication by Tama-ID
+  <br>
+  <span style="color:var(--gold)">Thank you for your support 💛</span>
+</footer>
+
 </div>
 
-<div class="panel">
-  <div class="label">💬 SAWERAN TERBARU</div>
-  <div class="sawer-item"><div class="sawer-ava">🔥</div><div style="flex:1"><b>Rizky Gaming</b><p>Bang lanjutin kontennya, seru banget! 🔥🔥</p></div><span class="sawer-nom">Rp 20.000</span></div>
-  <div class="sawer-item"><div class="sawer-ava">😂</div><div style="flex:1"><b>Teman Tama</b><p>Semangat bang, jangan lupa makan!</p></div><span class="sawer-nom">Rp 10.000</span></div>
-  <div class="sawer-item"><div class="sawer-ava">👑</div><div style="flex:1"><b>Abang Sultan</b><p>Gas bang, traktirin penonton 1 juta!</p></div><span class="sawer-nom">Rp 100.000</span></div>
-</div>
-
-<footer>SAWERIA ALA TAMA-ID © 2026<br>Developed by Tama-ID<br>Sawer dulu, baru dibaca! 💸</footer>
-
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
+/* ==================================
+   TAMA-ID CONFIGURATION
+   Nomor disamarkan menggunakan kode karakter.
+   Ini bukan enkripsi atau perlindungan rahasia.
+================================== */
+
+const decodeNumber = codes =>
+  String.fromCharCode(...codes);
+
+const nomorWA = decodeNumber([
+  54,50,56,53,51,57,51,54,53,57,56,53,55
+]);
+
+const nomorDana = decodeNumber([
+  48,56,53,57,51,54,53,57,56,53,55
+]);
+
+/* ==================================
+   APPLICATION STATE
+================================== */
+
 let nominalTerpilih = 5000;
 let metodeTerpilih = "DANA";
-let nomorWA = "6285393659857";
-let nomorDana = "085393659857";
 
-function pilihNominal(nominal, el){
+const MIN_NOMINAL = 1000;
+const MAX_NOMINAL = 10000000;
+
+const $ = id => document.getElementById(id);
+
+function rupiah(value) {
+  return "Rp" + Number(value).toLocaleString("id-ID");
+}
+
+/* ==================================
+   TOAST NOTIFICATION
+================================== */
+
+let toastTimer;
+
+function toast(message) {
+  const el = $("toast");
+
+  el.textContent = message;
+  el.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 2500);
+}
+
+/* ==================================
+   NOMINAL SELECTION
+================================== */
+
+function pilihNominal(nominal, element) {
   nominalTerpilih = nominal;
-  document.getElementById('nominalCustom').value = nominal;
-  document.querySelectorAll('.nominal button').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
+
+  $("nominalCustom").value = nominal;
+
+  document.querySelectorAll(".nominal button")
+    .forEach(button => button.classList.remove("active"));
+
+  element.classList.add("active");
+
   updateBayar();
 }
-function customNominal(val){
-  if(val) nominalTerpilih = parseInt(val);
-  document.querySelectorAll('.nominal button').forEach(b=>b.classList.remove('active'));
+
+function customNominal(value) {
+  nominalTerpilih = value === "" ? 0 : Number(value);
+
+  document.querySelectorAll(".nominal button")
+    .forEach(button => button.classList.remove("active"));
+
   updateBayar();
 }
-function pilihMetode(metode, el){
+
+/* ==================================
+   PAYMENT METHOD
+================================== */
+
+function pilihMetode(metode, element) {
   metodeTerpilih = metode;
-  document.querySelectorAll('.metode button').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  if(metode === 'QRIS'){
-    document.getElementById('qrisBox').style.display = 'block';
-    document.getElementById('danaBox').style.display = 'none';
-  } else {
-    document.getElementById('qrisBox').style.display = 'none';
-    document.getElementById('danaBox').style.display = 'block';
+
+  document.querySelectorAll(".metode button")
+    .forEach(button => button.classList.remove("active"));
+
+  element.classList.add("active");
+
+  $("danaBox").classList.toggle("show", metode === "DANA");
+  $("qrisBox").classList.toggle("show", metode === "QRIS");
+}
+
+/* ==================================
+   PAYMENT DISPLAY
+================================== */
+
+function updateBayar() {
+  const nominal = nominalTerpilih || 0;
+
+  $("danaNominal").textContent = rupiah(nominal);
+  $("qrisNominal").textContent = rupiah(nominal);
+}
+
+/* ==================================
+   COPY DANA NUMBER
+================================== */
+
+async function salinDana() {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(nomorDana);
+    } else {
+      const area = document.createElement("textarea");
+
+      area.value = nomorDana;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+
+      document.body.appendChild(area);
+      area.select();
+
+      const success = document.execCommand("copy");
+      area.remove();
+
+      if (!success) throw new Error("Copy gagal");
+    }
+
+    toast("Nomor DANA berhasil disalin!");
+
+  } catch (error) {
+    toast("Gagal menyalin. Silakan salin nomor secara manual.");
   }
 }
-function updateBayar(){
-  document.getElementById('qrisNominal').textContent = "Rp " + nominalTerpilih.toLocaleString('id-ID');
-  document.getElementById('danaNominal').textContent = "Rp " + nominalTerpilih.toLocaleString('id-ID');
-  document.getElementById('danaNomorTxt').textContent = nomorDana;
+
+/* ==================================
+   DONATION VALIDATION
+================================== */
+
+function validasi() {
+  const nominal = Number($("nominalCustom").value);
+
+  if (!Number.isSafeInteger(nominal) ||
+      nominal < MIN_NOMINAL ||
+      nominal > MAX_NOMINAL) {
+
+    toast("Nominal harus Rp1.000 sampai Rp10.000.000.");
+    return false;
+  }
+
+  nominalTerpilih = nominal;
+
+  const nama = $("nama").value.trim();
+
+  if (nama.length > 40) {
+    toast("Nama maksimal 40 karakter.");
+    return false;
+  }
+
+  if ($("pesan").value.length > 300) {
+    toast("Pesan maksimal 300 karakter.");
+    return false;
+  }
+
+  return true;
 }
-function salinDana(){
-  navigator.clipboard.writeText(nomorDana).then(()=>{
-    alert("Nomor DANA berhasil disalin bung: " + nomorDana);
+
+/* ==================================
+   WHATSAPP CONFIRMATION
+================================== */
+
+function sawer() {
+  if (!validasi()) return;
+
+  const nama = $("nama").value.trim() || "Anonim";
+  const pesan = $("pesan").value.trim() ||
+    "Semangat terus Tama-ID!";
+
+  const teks = [
+    "Halo Tama-ID!",
+    "",
+    "Saya ingin mengonfirmasi dukungan saweran.",
+    "",
+    "Nama: " + nama,
+    "Nominal: " + rupiah(nominalTerpilih),
+    "Metode pembayaran: " + metodeTerpilih,
+    "Pesan: " + pesan,
+    "",
+    "Saya akan menyertakan bukti pembayaran untuk diperiksa.",
+    "Terima kasih!"
+  ].join("\n");
+
+  const whatsappURL =
+    "https://wa.me/" + nomorWA +
+    "?text=" + encodeURIComponent(teks);
+
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+  toast("Membuka WhatsApp...");
+}
+
+/* ==================================
+   EMPTY DONATION DATA
+   Jangan tampilkan transaksi contoh
+   sebagai transaksi sungguhan.
+================================== */
+
+function tampilkanDonasi(data) {
+  const top = $("topList");
+  const recent = $("recentList");
+
+  top.replaceChildren();
+  recent.replaceChildren();
+
+  $("topEmpty").style.display = data.length ? "none" : "block";
+  $("recentEmpty").style.display = data.length ? "none" : "block";
+
+  if (!data.length) return;
+
+  const sorted = [...data].sort(
+    (a, b) => b.nominal - a.nominal
+  );
+
+  sorted.slice(0, 5).forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "top-item";
+
+    const rank = document.createElement("div");
+    rank.className = "rank " +
+      (index === 0 ? "one" :
+       index === 1 ? "two" :
+       index === 2 ? "three" : "");
+
+    rank.textContent = index + 1;
+
+    const name = document.createElement("strong");
+    name.textContent = item.nama;
+
+    const amount = document.createElement("strong");
+    amount.style.color = "var(--gold)";
+    amount.textContent = rupiah(item.nominal);
+
+    row.append(rank, name, amount);
+    top.appendChild(row);
+  });
+
+  data.slice().reverse().slice(0, 5).forEach(item => {
+    const row = document.createElement("div");
+    row.className = "sawer-item";
+
+    const icon = document.createElement("div");
+    icon.className = "sawer-icon";
+    icon.textContent = "💛";
+
+    const content = document.createElement("div");
+
+    const name = document.createElement("b");
+    name.textContent = item.nama;
+
+    const message = document.createElement("p");
+    message.textContent = item.pesan || "Terima kasih atas dukungannya!";
+
+    content.append(name, message);
+
+    const amount = document.createElement("span");
+    amount.className = "sawer-nom";
+    amount.textContent = rupiah(item.nominal);
+
+    row.append(icon, content, amount);
+    recent.appendChild(row);
   });
 }
-function sawer(){
-  let nama = document.getElementById('nama').value.trim() || "Teman Tama";
-  let pesan = document.getElementById('pesan').value.trim() || "Semangat terus ya tamaa! 🔥";
-  if(!nominalTerpilih || nominalTerpilih < 1000){
-    alert("Nominal minimal Rp 1.000 bung!");
-    return;
-  }
-  let teks = `haii tamaa aku tadi barusan sawer kamu loh 😉%0A%0A` +
-    `Aku ${nama} nihh 💸%0A` +
-    `Aku sawer Rp ${nominalTerpilih.toLocaleString('id-ID')} via ${metodeTerpilih} yaa ✨%0A` +
-    `Pesan aku buat kamu: ${pesan}%0A%0A` +
-    `Udah aku transfer loh, cek ya tamaa 😉💸`;
-  let url = `https://wa.me/${nomorWA}?text=${teks}`;
-  window.open(url, '_blank');
-}
+
+/* ==================================
+   INITIALIZATION
+================================== */
+
+$("danaNomorTxt").textContent = nomorDana;
+
 updateBayar();
-document.getElementById('danaBox').style.display = 'block';
+tampilkanDonasi([]);
+
 </script>
 </body>
 </html>
+```
