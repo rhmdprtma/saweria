@@ -11,11 +11,10 @@ body{background:var(--bg);color:var(--text);padding:20px 15px 40px}
 .by-tama{position:fixed;top:12px;left:12px;z-index:99;background:var(--accent);color:#000;padding:6px 12px;border-radius:20px;font-weight:800;font-size:11px;box-shadow:0 0 15px var(--accent)}
 .container{max-width:550px;margin:auto}
 .header{text-align:center;margin:50px 0 20px}
-.avatar{width:90px;height:90px;background:linear-gradient(135deg,#FFC107,#FF5A5A);border-radius:50%;display:grid;place-items:center;font-size:45px;margin:0 auto 12px;border:3px solid #fff;box-shadow:0 0 25px #FFC107}
+.avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:3px solid #fff;box-shadow:0 0 25px #FFC107;background:#222}
 .header h1{font-size:28px;letter-spacing:-1px}
 .header h1 span{color:var(--accent)}
 .header p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
-.badge{display:inline-block;background:#1a2a1a;color:#64e6b2;padding:5px 12px;border-radius:20px;font-size:11px;margin-top:10px}
 .panel{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:17px;margin-bottom:15px}
 .label{font-size:13px;font-weight:700;margin-bottom:12px}
 .label span{color:var(--accent)}
@@ -58,17 +57,16 @@ footer{text-align:center;color:#637184;font-size:11px;margin-top:30px;line-heigh
 <div class="container">
 
 <div class="header">
-  <div class="avatar">🔥</div>
+  <img class="avatar" src="icon.jpg" alt="Tama-ID">
   <h1>SAWER <span>TAMA-ID 💸</span></h1>
-  <p>Dukung Tama-ID biar makin semangat bikin konten & live!<br>Saweran kamu bakal muncul di live!</p>
-  <div class="badge">● LIVE • 127 Orang lagi nonton</div>
+  <p>Dukung Tama-ID biar makin semangat bikin konten!<br>Saweran kamu bakal dibaca Tama!</p>
 </div>
 
 <div class="panel">
   <div class="label">🏆 TOP SAWER MINGGU INI</div>
   <div class="top-item"><div class="rank rank1">1</div><span style="flex:1"><b>Abang Sultan</b><br><small style="color:var(--muted);font-size:11px">King Sawer 👑</small></span><b style="color:var(--accent)">Rp 250.000</b></div>
   <div class="top-item"><div class="rank rank2">2</div><span style="flex:1"><b>Rizky Gaming</b><br><small style="color:var(--muted);font-size:11px">Sultan Muda</small></span><b style="color:var(--accent)">Rp 150.000</b></div>
-  <div class="top-item"><div class="rank rank3">3</div><span style="flex:1"><b>Hamba Allah</b><br><small style="color:var(--muted);font-size:11px">Pejuang Subuh</small></span><b style="color:var(--accent)">Rp 100.000</b></div>
+  <div class="top-item"><div class="rank rank3">3</div><span style="flex:1"><b>Teman Tama</b><br><small style="color:var(--muted);font-size:11px">Sahabat Setia</small></span><b style="color:var(--accent)">Rp 100.000</b></div>
   <div class="top-item"><div class="rank rankLain">4</div><span style="flex:1"><b>Dewi</b></span><b style="color:var(--accent)">Rp 50.000</b></div>
 </div>
 
@@ -85,9 +83,9 @@ footer{text-align:center;color:#637184;font-size:11px;margin-top:30px;line-heigh
   <input id="nominalCustom" type="number" placeholder="Atau ketik nominal lain, contoh: 15000" oninput="customNominal(this.value)">
 
   <div class="label">02 / NAMA KAMU</div>
-  <input id="nama" type="text" placeholder="Nama kamu di live nanti...">
+  <input id="nama" type="text" placeholder="Nama kamu / Anonim">
 
-  <div class="label">03 / PESAN BUAT TAMA (Bakal dibacain di live!)</div>
+  <div class="label">03 / PESAN BUAT TAMA (Bakal dibaca Tama!)</div>
   <textarea id="pesan" placeholder="Bang semangat terus ya, kontennya keren banget! 🔥"></textarea>
 
   <div class="label">04 / BAYAR PAKE APA?</div>
@@ -100,7 +98,7 @@ footer{text-align:center;color:#637184;font-size:11px;margin-top:30px;line-heigh
   <div class="dana-box" id="danaBox">
     <p style="font-size:12px;color:var(--muted)">TRANSFER KE DANA</p>
     <p style="font-size:22px;font-weight:800;color:var(--accent);margin:8px 0" id="danaNomorTxt">085393659857</p>
-    <p style="font-size:12px">Atas Nama: <b>TAMA-ID</b></p>
+    <p style="font-size:12px">Atas Nama: <b>Tama Store</b></p>
     <p style="font-size:12px;margin-top:5px">Nominal: <b id="danaNominal">Rp 5.000</b></p>
     <button onclick="salinDana()" style="background:var(--accent);border:none;padding:10px 18px;border-radius:8px;font-weight:800;cursor:pointer;margin-top:10px">SALIN NOMOR DANA</button>
   </div>
@@ -113,17 +111,17 @@ footer{text-align:center;color:#637184;font-size:11px;margin-top:30px;line-heigh
   </div>
 
   <button class="btn-sawer" onclick="sawer()">SAWER SEKARANG 💸🔥</button>
-  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Abis bayar, klik tombol di atas biar pesan kamu muncul di live!</p>
+  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Abis bayar, klik tombol di atas biar Tama langsung baca pesan kamu!</p>
 </div>
 
 <div class="panel">
-  <div class="label">💬 SAWERAN TERBARU - LIVE</div>
-  <div class="sawer-item"><div class="sawer-ava">🔥</div><div style="flex:1"><b>Rizky Gaming</b><p>Bang lanjutin mainnya, seru banget! 🔥🔥</p></div><span class="sawer-nom">Rp 20.000</span></div>
-  <div class="sawer-item"><div class="sawer-ava">😂</div><div style="flex:1"><b>Hamba Allah</b><p>Semangat bang, jangan lupa makan!</p></div><span class="sawer-nom">Rp 10.000</span></div>
+  <div class="label">💬 SAWERAN TERBARU</div>
+  <div class="sawer-item"><div class="sawer-ava">🔥</div><div style="flex:1"><b>Rizky Gaming</b><p>Bang lanjutin kontennya, seru banget! 🔥🔥</p></div><span class="sawer-nom">Rp 20.000</span></div>
+  <div class="sawer-item"><div class="sawer-ava">😂</div><div style="flex:1"><b>Teman Tama</b><p>Semangat bang, jangan lupa makan!</p></div><span class="sawer-nom">Rp 10.000</span></div>
   <div class="sawer-item"><div class="sawer-ava">👑</div><div style="flex:1"><b>Abang Sultan</b><p>Gas bang, traktirin penonton 1 juta!</p></div><span class="sawer-nom">Rp 100.000</span></div>
 </div>
 
-<footer>SAWERIA ALA TAMA-ID © 2026<br>Developed by Tama-ID<br>Sawer dulu, baru dibacain! 💸</footer>
+<footer>SAWERIA ALA TAMA-ID © 2026<br>Developed by Tama-ID<br>Sawer dulu, baru dibaca! 💸</footer>
 
 </div>
 
@@ -168,7 +166,7 @@ function salinDana(){
   });
 }
 function sawer(){
-  let nama = document.getElementById('nama').value.trim() || "Hamba Allah";
+  let nama = document.getElementById('nama').value.trim() || "Teman Tama";
   let pesan = document.getElementById('pesan').value.trim() || "Semangat terus ya tamaa! 🔥";
   if(!nominalTerpilih || nominalTerpilih < 1000){
     alert("Nominal minimal Rp 1.000 bung!");
